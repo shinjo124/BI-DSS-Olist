@@ -540,7 +540,7 @@ def question(r, q, table_rows, widths, align, findings, decision):
     r.p('', bold_lead='MDX query (4_SSAS/MDX/Q%02d.mdx):' % q)
     r.code((MDX / f'Q{q:02d}.mdx').read_text(encoding='utf-8'))
     r.table(table_rows, widths=widths, align=align, caption=f'Q{q} result from the cube (MDX export, matches SQL).', font=9)
-    r.figure(FIG / f'chart_q{q:02d}.png', f'Q{q}: chart of the reconciled cube result.', 5.8)
+    r.figure(FIG / f'powerbi_q{q:02d}.png', f'Q{q} report page in Power BI Desktop (Olist Warehouse.pbix).', 6.0)
     r.figure(FIG / f'ssas_q{q:02d}.png', f'Q{q}: the same analysis in the SSAS Browser of Visual Studio.', 6.0)
     r.p(findings, bold_lead='Findings. ')
     r.p(decision, bold_lead='Decision support. ')
@@ -621,7 +621,7 @@ def questions(r):
              f'genuine jump is November (+{g["2017-11"] * 100:.2f}%), driven by Black Friday, followed by December '
              f'({g["2017-12"] * 100:.2f}%). Smaller dips occur in April ({g["2017-04"] * 100:.2f}%) and June '
              f'({g["2017-06"] * 100:.2f}%). The January value is computed against December 2016, which had only BRL 10.90 of '
-             'revenue, so its percentage is meaningless and is excluded from the chart.',
+             'revenue, so its very large percentage in the table and the report page is meaningless and should be ignored.',
              'Inventory, seller onboarding and logistics capacity should be scaled ahead of November; the post-peak '
              'December drop suggests planning a December campaign to retain Black Friday customers.')
 
@@ -755,12 +755,14 @@ def powerbi(r):
         pages.append([meta['displayName'], ', '.join(sorted({names.get(v, v) for v in vis}))])
     pages.sort()
     r.table([['Report page', 'Visuals']] + pages, widths=[3.6, 2.4], caption='Report pages (identical in both projects).')
-    r.p('Each page pairs a chart with a detail table showing the exact values. The DAX measures of the warehouse model '
-        'were evaluated against the model and matched the SSAS exports for all ten questions. Power BI Desktop reported '
-        'the live SSAS connection as connected and displayed the Q4 payment page with the reconciled amounts and shares '
-        '(Figure below).')
-    r.figure(FIG / 'powerbi_q04.png', 'Q4 payment method share in Power BI Desktop (live SSAS connection).', 6.3)
-    r.p('The charts in Chapter 6 present the same reconciled values as these report pages.')
+    r.p('Each page pairs a chart with a detail table showing the exact values; the ten pages are reproduced with their '
+        'questions in Chapter 6. The DAX measures of the warehouse model were evaluated against the model and matched '
+        'the SSAS exports for all ten questions. The warehouse report is also saved as Olist Warehouse.pbix, which embeds '
+        'the data and opens without a database connection.')
+    r.figure(FIG / 'powerbi_model.png', 'Model view of the Power BI warehouse model: three facts, six dimensions, 12 relationships.', 5.6)
+    r.p('The live project was checked separately: Power BI Desktop reported the SSAS connection as connected and '
+        'displayed the Q4 payment page with the reconciled amounts and shares.')
+    r.figure(FIG / 'powerbi_live_q04.png', 'Q4 payment method share in Power BI Desktop (live SSAS connection).', 6.3)
 
 
 def mining(r):
